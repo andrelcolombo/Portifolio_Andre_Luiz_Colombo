@@ -329,7 +329,11 @@ if menu == "🏠 Sobre mim":
             "Especialista em Engenharia de Dados", 
             "CAIXA Pré-Pagos", 
             [
-                "Cargo recém-assumido, escopo de atuação, projetos e atividades em fase de estruturação e integração. 🏗️" 
+                "Controle e administração de projetos da área de dados, acompanhando escopo, prazos e entregas em conjunto com as áreas de negócio",
+                "Inovação e ajuste da arquitetura de dados, conduzindo a migração de estruturas e pipelines legados para o Databricks",
+                "Redesenho de fluxos de dados com redução de etapas intermediárias, simplificando o caminho entre a origem e o consumo e facilitando a manutenção",
+                "Liderança do time de dados e atuação como referência técnica, apoiando decisões de arquitetura, boas práticas e desenvolvimento da equipe",
+                "Participação em reuniões de alinhamento com liderança, gerentes e diretores, traduzindo demandas de negócio em soluções técnicas e direcionamento estratégico"
             ]
         )
 
