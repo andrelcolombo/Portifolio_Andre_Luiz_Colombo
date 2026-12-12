@@ -6,6 +6,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 import requests
 import base64
+import html
 import os
 import io
 from PIL import Image
@@ -99,6 +100,117 @@ st.markdown(
         /* Sem barra lateral: esconde o painel e o botão de abrir */
         [data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"] {
             display: none;
+        }
+        /* Limita a largura do conteúdo para facilitar a leitura */
+        [data-testid="stMainBlockContainer"], .block-container {
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        /* Cards padrão (mesmo estilo em todas as seções) */
+        .grid-cards {
+            display: grid;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .grid-2 { grid-template-columns: repeat(2, 1fr); }
+        .grid-3 { grid-template-columns: repeat(3, 1fr); }
+        @media (max-width: 750px) {
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+        }
+        .card {
+            background-color: #262730;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #FF4B4B;
+        }
+        .card h4 {
+            margin: 0 0 8px 0;
+            padding: 0;
+        }
+        .card p {
+            font-size: 0.9rem;
+            color: #FAFAFA;
+            margin: 0;
+        }
+        /* Cards de tecnologia (Stack) */
+        .tech-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background-color: #262730;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border-left: 3px solid #FF4B4B;
+        }
+        .tech-card img {
+            width: 30px;
+            height: 30px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+        .tech-card b {
+            display: block;
+            color: #FAFAFA;
+        }
+        .tech-card span {
+            display: block;
+            font-size: 0.8rem;
+            color: #AAAAAA;
+        }
+        /* Cards de repositório (página Projetos) */
+        .repo-card {
+            display: flex;
+            flex-direction: column;
+            height: 290px;
+            background-color: #262730;
+            border: 1px solid #31333F;
+            border-left: 5px solid #FF4B4B;
+            border-radius: 10px;
+            padding: 18px 20px;
+        }
+        .repo-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #FAFAFA;
+            line-height: 1.35;
+            min-height: 2.7em;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .repo-badge-row {
+            height: 24px;
+            margin: 8px 0 4px 0;
+        }
+        .repo-badge {
+            padding: 2px 8px;
+            border-radius: 10px;
+            color: white;
+            font-size: 12px;
+        }
+        .repo-footer {
+            margin-top: auto;
+        }
+        .repo-stats {
+            font-size: 0.8rem;
+            color: #AAAAAA;
+            margin-bottom: 8px;
+        }
+        a.repo-btn {
+            display: block;
+            text-align: center;
+            padding: 8px;
+            border: 1px solid #4A4C5A;
+            border-radius: 8px;
+            color: #FAFAFA !important;
+            text-decoration: none !important;
+            font-size: 0.9rem;
+        }
+        a.repo-btn:hover {
+            border-color: #FF4B4B;
+            color: #FF4B4B !important;
         }
         .repo-desc-box {
             display: -webkit-box;
@@ -220,61 +332,50 @@ def pagina_inicio():
 
     st.header("🎯 Especialidades")
 
-    # Criando duas colunas para organizar melhor o espaço
-    col_esp1, col_esp2 = st.columns(2)
-
-    estilo_box = "background-color: #262730; padding: 20px; border-radius: 10px; border-left: 5px solid #FF4B4B; margin-bottom: 20px; min-height: 160px;"
-
-    with col_esp1:
-        st.markdown(f"""
-        <div style="{estilo_box}">
-            <h4 style="margin: 0;">🏗️ Arquitetura de Dados</h4>
-            <p style="font-size: 0.9rem; color: #FAFAFA;">
-                Construção de pipelines <b>End-to-End</b>, processos de <b>ETL/ELT</b> e estruturação de <b>Data Warehousing</b> robustos para suporte à decisão.
-            </p>
+    st.markdown("""
+    <div class="grid-cards grid-2">
+        <div class="card">
+            <h4>🏗️ Arquitetura de Dados</h4>
+            <p>Construção de pipelines <b>End-to-End</b>, processos de <b>ETL/ELT</b> e estruturação de <b>Data Warehousing</b> robustos para suporte à decisão.</p>
         </div>
-        <div style="{estilo_box}">
-            <h4 style="margin: 0;">🔗 Integração</h4>
-            <p style="font-size: 0.9rem; color: #FAFAFA;">
-                Conexão de dados complexos entre <b>APIs, ERPs</b> e bancos de dados relacionais, garantindo fluidez e integridade.
-            </p>
+        <div class="card">
+            <h4>📐 Modelagem de Data Warehousing</h4>
+            <p>Expertise em <b>Star Schema</b> e modelagem voltada para performance em ferramentas de BI e Analytics.</p>
         </div>
-        """, unsafe_allow_html=True)
-
-    with col_esp2:
-        st.markdown(f"""
-        <div style="{estilo_box}">
-            <h4 style="margin: 0;">📐 Modelagem de Data Warehousing</h4>
-            <p style="font-size: 0.9rem; color: #FAFAFA;">
-                Expertise em <b>Star Schema</b> e modelagem voltada para performance em ferramentas de BI e Analytics.
-            </p>
+        <div class="card">
+            <h4>🔗 Integração</h4>
+            <p>Conexão de dados complexos entre <b>APIs, ERPs</b> e bancos de dados relacionais, garantindo fluidez e integridade.</p>
         </div>
-        <div style="{estilo_box}">
-            <h4 style="margin: 0;">🛡️ Qualidade & Automação</h4>
-            <p style="font-size: 0.9rem; color: #FAFAFA;">
-                Foco em <b>Data Quality</b>, governança e automação de rotinas para otimizar o tempo de resposta do negócio.
-            </p>
+        <div class="card">
+            <h4>🛡️ Qualidade & Automação</h4>
+            <p>Foco em <b>Data Quality</b>, governança e automação de rotinas para otimizar o tempo de resposta do negócio.</p>
         </div>
-        """, unsafe_allow_html=True)
+    </div>
+    """, unsafe_allow_html=True)
 
     st.divider()
 
     # =========================
-    # DIFERENCIAIS (VISUALMENTE FORTES)
+    # DIFERENCIAIS
     # =========================
     st.header("🚀 Diferenciais Estratégicos")
-    
-    # Criando 3 colunas para destacar os pontos fortes
-    d1, d2, d3 = st.columns(3)
-    with d1:
-        st.success("**Setor Financeiro**")
-        st.caption("Experiência em ambientes de alta criticidade (CAIXA Pré-Pagos, Bradesco, Itaú).")
-    with d2:
-        st.success("**Visão End-to-End**")
-        st.caption("Domínio desde a ingestão (ETL) até a entrega do Insight (BI).")
-    with d3:
-        st.success("**IA & Automação**")
-        st.caption("Implementação de agentes de IA e fluxos inteligentes.")
+
+    st.markdown("""
+    <div class="grid-cards grid-3">
+        <div class="card">
+            <h4>🏦 Setor Financeiro</h4>
+            <p>Experiência em ambientes de alta criticidade (CAIXA Pré-Pagos, Bradesco, Itaú).</p>
+        </div>
+        <div class="card">
+            <h4>🔄 Visão End-to-End</h4>
+            <p>Domínio desde a ingestão (ETL) até a entrega do Insight (BI).</p>
+        </div>
+        <div class="card">
+            <h4>🤖 IA & Automação</h4>
+            <p>Implementação de agentes de IA e fluxos inteligentes.</p>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
 
     st.markdown("""
         - **Escalabilidade & Big Data:** Expertise no processamento de grandes volumes de dados, aplicando técnicas de particionamento e processamento paralelo para otimizar performance e custos em nuvem.
@@ -355,50 +456,43 @@ def pagina_inicio():
     st.header("🚀 Stack Tecnológica")
 
 
-    col1, col2, col3 = st.columns(3)
+    stack = {
+        "⚙️ Engenharia de Dados": [
+            ("https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg", "Python", "ETL e Automação"),
+            ("https://cdn.simpleicons.org/pandas/E70488", "Pandas", "Manipulação de Dados"),
+            ("https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/microsoftsqlserver/microsoftsqlserver-plain.svg", "SQL Server", "Bancos Relacionais"),
+            ("https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg", "PostgreSQL", "Queries Avançadas"),
+            ("https://cdn.simpleicons.org/mysql/4479A1", "MySQL", "Gestão de Dados"),
+            ("https://cdn.simpleicons.org/googlebigquery", "BigQuery", "Data Warehousing"),
+            ("https://cdn.simpleicons.org/databricks", "Databricks", "Lakehouse e Governança"),
+            ("https://cdn.simpleicons.org/apachespark", "Spark", "Processamento Distribuído"),
+            ("https://delta.io/_astro/delta-lake-logo.Bqi7mgVq_Z1nYcJT.webp", "Delta Lake", "Tabelas Transacionais"),
+            ("https://cdn.simpleicons.org/airbyte", "Airbyte", "Ingestão de Dados"),
+            ("https://cdn.jsdelivr.net/gh/gilbarbara/logos/logos/dbt-icon.svg", "dbt", "Transformação e Modelagem"),
+        ],
+        "☁️ Cloud & Infra": [
+            ("https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/amazonwebservices/amazonwebservices-original-wordmark.svg", "AWS", "S3, EC2 e Lambda"),
+            ("https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/azure/azure-original.svg", "Azure", "Certificação AZ-900"),
+            ("https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/terraform/terraform-original.svg", "Terraform", "Infraestrutura como Código"),
+            ("https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/docker/docker-original.svg", "Docker", "Containerização"),
+            ("https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/linux/linux-original.svg", "Linux", "Adm. de Servidores"),
+            ("https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg", "Git", "Versionamento"),
+        ],
+        "📊 Analytics": [
+            ("https://upload.wikimedia.org/wikipedia/commons/c/cf/New_Power_BI_Logo.svg", "Power BI", "Dashboards e DAX"),
+            ("https://cdn.simpleicons.org/looker", "Looker", "Visualização Cloud"),
+            ("https://upload.wikimedia.org/wikipedia/commons/7/73/Microsoft_Excel_2013-2019_logo.svg", "Excel", "VBA e Planilhas"),
+        ],
+    }
 
-    with col1:
-        st.subheader("⚙️ Data Engineering")
-        st.markdown("""
-            <div style="display: flex; flex-direction: column; gap: 10px;">
-                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" width="30"/><span style="margin-left: 10px;"><b>Python:</b> ETL e Automação</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/pandas/pandas-original.svg" width="30"/><span style="margin-left: 10px;"><b>Pandas:</b> Manipulação de Dados</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/microsoftsqlserver/microsoftsqlserver-plain.svg" width="30"/><span style="margin-left: 10px;"><b>SQL Server:</b> Bancos Relacionais</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" width="30"/><span style="margin-left: 10px;"><b>PostgreSQL:</b> Queries Avançadas</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mysql/mysql-original.svg" width="30"/><span style="margin-left: 10px;"><b>MySQL:</b> Gestão de Dados</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://cdn.simpleicons.org/googlebigquery" width="30"/><span style="margin-left: 10px;"><b>BigQuery:</b> Data Warehousing</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://cdn.simpleicons.org/databricks" width="30"/><span style="margin-left: 10px;"><b>Databricks:</b> Lakehouse e Governança</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://cdn.simpleicons.org/apachespark" width="30"/><span style="margin-left: 10px;"><b>Spark:</b> Processamento Distribuído</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://delta.io/_astro/delta-lake-logo.Bqi7mgVq_Z1nYcJT.webp" width="30"/><span style="margin-left: 10px;"><b>Delta Lake:</b> Tabelas Transacionais no Lakehouse</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://cdn.simpleicons.org/airbyte" width="30"/><span style="margin-left: 10px;"><b>Airbyte:</b> Ingestão e Integração de Dados</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/gilbarbara/logos/logos/dbt.svg" width="50"/><span style="margin-left: 10px;"><b>dbt:</b> Transformação e Modelagem de Dados</span></div>
-            </div>
-        """, unsafe_allow_html=True)
-
-    with col2:
-        st.subheader("☁️ Cloud & Infra")
-        st.markdown("""
-            <div style="display: flex; flex-direction: column; gap: 10px;">
-                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" width="30"/><span style="margin-left: 10px;"><b>AWS:</b> S3, EC2 e Lambda</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/azure/azure-original.svg" width="30"/><span style="margin-left: 10px;"><b>Azure:</b> AZ-900 Certified</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/terraform/terraform-original.svg" width="30"/><span style="margin-left: 10px;"><b>Terraform:</b> Infraestrutura como Código</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/docker/docker-original.svg" width="30"/><span style="margin-left: 10px;"><b>Docker:</b> Containerização</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/linux/linux-original.svg" width="30"/><span style="margin-left: 10px;"><b>Linux:</b> Adm. de Servidores</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" width="30"/><span style="margin-left: 10px;"><b>Git:</b> Versionamento</span></div>
-            </div>
-        """, unsafe_allow_html=True)
-
-    with col3:
-        st.subheader("📊 Analytics")
-        st.markdown("""
-            <div style="display: flex; flex-direction: column; gap: 10px;">
-                <div style="display: flex; align-items: center;"><img src="https://upload.wikimedia.org/wikipedia/commons/c/cf/New_Power_BI_Logo.svg" width="30"/><span style="margin-left: 10px;"><b>Power BI:</b> Dashboards e DAX</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://cdn.simpleicons.org/looker" width="30"/><span style="margin-left: 10px;"><b>Looker:</b> Visualização Cloud</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://upload.wikimedia.org/wikipedia/commons/7/73/Microsoft_Excel_2013-2019_logo.svg" width="30"/><span style="margin-left: 10px;"><b>Excel:</b> VBA e Planilhas</span></div>
-            </div>
-        """, unsafe_allow_html=True)
-
-
+    for categoria, itens in stack.items():
+        st.subheader(categoria)
+        cards = "".join(
+            f'<div class="tech-card"><img src="{icone}"/>'
+            f'<div><b>{nome}</b><span>{desc}</span></div></div>'
+            for icone, nome, desc in itens
+        )
+        st.markdown(f'<div class="grid-cards grid-3">{cards}</div>', unsafe_allow_html=True)
 
     st.divider()
 
@@ -427,11 +521,11 @@ def pagina_inicio():
     with col_hobbies:
         # Um pequeno card visual com ícones 
         with st.container(border=True):
-            st.markdown("### My Gear & Passions")
-            st.write("🏎️ Motorsports")
-            st.write("🎮 Gaming Culture")
-            st.write("🔌 Gadgets & Tech")
-            st.write("🚀 Continuous Learning")
+            st.markdown("### Paixões & Interesses")
+            st.write("🏎️ Automobilismo")
+            st.write("🎮 Games")
+            st.write("🔌 Gadgets & Tecnologia")
+            st.write("🚀 Aprendizado Contínuo")
 
     st.divider()
 
@@ -594,7 +688,6 @@ def pagina_certificacoes():
     caminho_badge_fada = os.path.join(BASE_DIR, "imagens", "Badge - FADA 4.0 - André Luiz Colombo.png")
 
     st.title("🏅 Especializações e Certificações")
-    st.info("Clique nos grupos para expandir ou recolher as informações.")
 
     with st.expander("🏆 Formações Principais (Master)", expanded=False):
         st.markdown("""
@@ -973,29 +1066,30 @@ def pagina_projetos():
         # Ordenar pelos mais recentes ou com mais estrelas
         repos_filtrados = sorted(repos_filtrados, key=lambda x: x['stargazers_count'], reverse=True)
 
+        # Cards em HTML com altura fixa, todos no mesmo formato
+        cards = ""
         for repo in repos_filtrados:
-           
-            margem_esq, centro, margem_dir = st.columns([1, 6, 1])
-
-            with centro:
-                with st.container(border=True):
-                    # Título
-                    nome = repo['name'].replace('-', ' ').title()
-                    st.markdown(f"### 📁 {nome}")
-                    
-                    # Badge
-                    lang = repo.get("language")
-                    if lang:
-                        color = "#FF4B4B" if lang == "Python" else "#0083B0"
-                        st.markdown(f"<span style='background-color:{color}; padding:2px 8px; border-radius:10px; color:white; font-size:12px;'>{lang}</span>", unsafe_allow_html=True)
-                    
-                    # Descrição com corte (Garanta que a classe 'repo-desc-box' esteja no seu CSS lá no topo)
-                    desc = repo.get('description') or "Sem descrição."
-                    st.markdown(f'<div class="repo-desc-box"><i>{desc}</i></div>', unsafe_allow_html=True)
-                    
-                    # Rodapé
-                    st.caption(f"⭐ {repo.get('stargazers_count', 0)} | 🍴 {repo.get('forks_count', 0)}")
-                    st.link_button("🌐 Acessar Repositório", repo["html_url"], use_container_width=True)
+            nome = html.escape(repo["name"].replace("_", " ").replace("-", " "))
+            desc = html.escape(repo.get("description") or "Sem descrição.")
+            lang = repo.get("language")
+            if lang:
+                cor = "#FF4B4B" if lang == "Python" else "#0083B0"
+                badge = f'<span class="repo-badge" style="background-color:{cor};">{html.escape(lang)}</span>'
+            else:
+                badge = ""
+            # HTML sem recuo: no Markdown, linhas recuadas viram bloco de código
+            cards += (
+                '<div class="repo-card">'
+                f'<div class="repo-title">📁 {nome}</div>'
+                f'<div class="repo-badge-row">{badge}</div>'
+                f'<div class="repo-desc-box"><i>{desc}</i></div>'
+                '<div class="repo-footer">'
+                f'<div class="repo-stats">⭐ {repo.get("stargazers_count", 0)} | 🍴 {repo.get("forks_count", 0)}</div>'
+                f'<a class="repo-btn" href="{html.escape(repo["html_url"])}" target="_blank" rel="noopener">🌐 Acessar Repositório</a>'
+                '</div>'
+                '</div>'
+            )
+        st.markdown(f'<div class="grid-cards grid-2">{cards}</div>', unsafe_allow_html=True)
     else:
         st.warning("Não foi possível carregar os projetos. Verifique sua conexão ou limite da API.")
 
@@ -1132,7 +1226,7 @@ def pagina_contato():
 
 pagina = st.navigation(
     [
-        st.Page(pagina_inicio, title="Início", icon="🏠", url_path="inicio", default=True),
+        st.Page(pagina_inicio, title="Início", icon="🏠", default=True),
         st.Page(pagina_experiencia, title="Experiência", icon="💼", url_path="experiencia"),
         st.Page(pagina_projetos, title="Projetos", icon="🗂️", url_path="projetos"),
         st.Page(pagina_certificacoes, title="Certificações", icon="🏅", url_path="certificacoes"),
