@@ -173,7 +173,7 @@ def pagina_inicio():
         st.title("André Luiz Colombo")
         st.subheader("Especialista em Engenharia de Dados | Databricks & Lakehouse | Liderança Técnica")
 
-        col_cv, col_link1, col_link2, _ = st.columns([1.2, 1, 1, 1.5])
+        col_cv, col_link1, col_link2, _ = st.columns([1, 1, 1, 1.5])
         with col_cv:
             try:
                 with open(caminho_cv, "rb") as arquivo:
