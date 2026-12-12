@@ -97,6 +97,16 @@ st.markdown(
             margin-top: 10px !important;
             margin-bottom: 15px !important;
         }
+        /* Menu do topo: linha vermelha separando do conteúdo */
+        [data-testid="stHeader"] {
+            border-bottom: 1px solid rgba(255, 75, 75, 0.35);
+        }
+        /* Letra dos botões em 16px (padrão do Streamlit é 14px) */
+        [data-testid="stDownloadButton"] p,
+        [data-testid="stLinkButton"] p,
+        [data-testid="stButton"] p {
+            font-size: 1rem !important;
+        }
         /* Limita a largura do conteúdo para facilitar a leitura */
         [data-testid="stMainBlockContainer"], .block-container {
             max-width: 1100px;
@@ -202,7 +212,7 @@ st.markdown(
             border-radius: 8px;
             color: #FAFAFA !important;
             text-decoration: none !important;
-            font-size: 0.9rem;
+            font-size: 1rem;
         }
         a.repo-btn:hover {
             border-color: #FF4B4B;
