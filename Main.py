@@ -202,7 +202,7 @@ def pagina_inicio():
     Especialista em Engenharia de Dados com atuação nos setores financeiro, segurador e de meios de pagamento,
     especializado na construção de pipelines end-to-end, da ingestão à camada analítica.
 
-    Tenho experiência avançada em SQL, Python (Pandas/PySpark) e arquiteturas em nuvem (AWS, Azure e Databricks),
+    Tenho experiência em SQL, Python (Pandas/PySpark) e arquiteturas em nuvem (AWS, Azure e Databricks),
     com foco em ETL, modelagem de dados e governança em ambientes de alta criticidade.
 
     Hoje atuo na liderança técnica do time de dados da CAIXA Pré-Pagos, conduzindo a modernização
