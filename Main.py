@@ -97,10 +97,6 @@ st.markdown(
             margin-top: 10px !important;
             margin-bottom: 15px !important;
         }
-        /* Sem barra lateral: esconde o painel e o botão de abrir */
-        [data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"] {
-            display: none;
-        }
         /* Limita a largura do conteúdo para facilitar a leitura */
         [data-testid="stMainBlockContainer"], .block-container {
             max-width: 1100px;
