@@ -17,7 +17,7 @@ st.set_page_config(
     page_title="Portfólio - André Luiz Colombo",
     page_icon="⚙️",
     layout="wide",
-    initial_sidebar_state="expanded"
+    initial_sidebar_state="collapsed"
 )
 
 # =========================
@@ -71,6 +71,50 @@ img_base64 = carregar_imagem_base64(caminho_imagem)
 logo_github_base64 = carregar_imagem_base64(caminho_logo_github)
 
 # =========================
+# RODAPÉ PADRÃO
+# =========================
+
+def rodape():
+    st.markdown(
+        """
+        <div style="text-align: center; color: #888; font-size: 0.8rem; margin-top: 10px;">
+            André Luiz Colombo | Especialista em Engenharia de Dados
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
+# =========================
+# CSS GLOBAL
+# =========================
+
+st.markdown(
+    """
+    <style>
+        /* Limita a descrição dos repositórios a 3 linhas */
+        hr {
+            margin-top: 10px !important;
+            margin-bottom: 15px !important;
+        }
+        /* Sem barra lateral: esconde o painel e o botão de abrir */
+        [data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"] {
+            display: none;
+        }
+        .repo-desc-box {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            color: #CCCCCC;
+            font-size: 0.9rem;
+            margin: 8px 0;
+        }
+    </style>
+    """,
+    unsafe_allow_html=True
+)
+
+# =========================
 # CSS para esconder elementos do Streamlit e o botão do GitHub
 # =========================
 
@@ -92,150 +136,80 @@ logo_github_base64 = carregar_imagem_base64(caminho_logo_github)
 # """
 #st.markdown(hide_github_icon, unsafe_allow_html=True)
 
-# =========================
-# CSS PARA FOTO REDONDA NO SIDEBAR
-# =========================
-
-st.sidebar.markdown(
-    f"""
-    <div style="
-        width:170px;
-        height:170px;
-        border-radius:50%;
-        overflow:hidden;
-        margin-left:auto;
-        margin-right:auto;
-        margin-bottom: 50px; 
-        border: 2px solid #31333F; /* Cinza escuro discreto, quase imperceptível */
-        box-shadow: 0px 8px 20px rgba(0,0,0,0.4); /* Sombra mais suave e elegante */
-    ">
-        <img src="data:image/jpeg;base64,{img_base64}" 
-             style="
-                width:100%;
-                height:100%;
-                object-fit:cover;
-                object-position:30% 45%;
-                transform:scale(1.3);
-             ">
-    </div>
-    """,
-    unsafe_allow_html=True
-)
-
-
-# =========================
-# MENU
-# =========================
-
-with st.sidebar:
-    st.title("Menu")
-
-    menu = st.sidebar.radio(
-        "Opções",
-        ["🏠 Sobre mim", "ℹ️ Informações", "🗂️ Projetos", "☎️ Contato"]
-    )
-    #st.markdown("<br><br>", unsafe_allow_html=True)    
-    st.markdown(
-        """
-        <style>
-            hr {
-                margin-top: 10px !important;
-                margin-bottom: 15px !important;
-            }
-        </style>
-        """, 
-        unsafe_allow_html=True
-    )
-    
-    st.divider()     
-    
-    col_side_esq, col_side_centro, col_side_dir = st.columns([1, 8, 1])
-    
-    with col_side_centro:
-        try:
-            with open(caminho_cv, "rb") as arquivo:
-                st.download_button(
-                    label="📄 Baixar CV (PDF)",
-                    data=arquivo,
-                    file_name="Andre_Luiz_Colombo_Curriculo.pdf",
-                    mime="application/pdf",
-                    type="primary",
-                    use_container_width=True # Ajusta a largura perfeita dentro da coluna central
-                )
-        except FileNotFoundError:
-            st.caption("⚠️ Arquivo do CV não encontrado")
-            
-# =========================
-# SCROLL TO TOP AO TROCAR DE ABA
-# =========================
-
-if "menu_anterior" not in st.session_state:
-    st.session_state.menu_anterior = menu
-
-if st.session_state.menu_anterior != menu:
-    st.session_state.menu_anterior = menu
-    components.html(
-        f"""
-        <!-- menu atual: {menu} -->
-        <script>
-            function irParaTopo() {{
-                var doc = window.parent.document;
-                var win = window.parent;
-
-                win.scrollTo(0, 0);
-                doc.documentElement.scrollTop = 0;
-                doc.body.scrollTop = 0;
-
-                var seletores = [
-                    '[data-testid="stAppViewContainer"]',
-                    '[data-testid="stMain"]',
-                    '[data-testid="stAppViewBlockContainer"]',
-                    'section.main',
-                    '.main'
-                ];
-                seletores.forEach(function(sel) {{
-                    var el = doc.querySelector(sel);
-                    if (el) {{
-                        el.scrollTop = 0;
-                        console.log("Container encontrado: " + sel + " | scrollTop após reset: " + el.scrollTop);
-                    }}
-                }});
-            }}
-            var tentativas = [0, 100, 250, 400, 600, 900, 1200];
-            tentativas.forEach(function(delay) {{
-                setTimeout(irParaTopo, delay);
-            }});
-        </script>
-        """,
-        height=0,
-    )
-    
-    
-if menu == "🏠 Sobre mim":
+def pagina_inicio():
 
     # =========================
     # HEADER
     # =========================
 
-    st.title("André Luiz Colombo")
-    st.subheader("Data Engineer | ETL & Data Pipelines | Analytics")
+    col_foto, col_hero = st.columns([1, 4], vertical_alignment="center", gap="large")
+
+    with col_foto:
+        st.markdown(
+            f"""
+            <div style="
+                width:170px;
+                height:170px;
+                border-radius:50%;
+                overflow:hidden;
+                margin: 0 auto;
+                border: 2px solid #31333F;
+                box-shadow: 0px 8px 20px rgba(0,0,0,0.4);
+            ">
+                <img src="data:image/jpeg;base64,{img_base64}"
+                     style="
+                        width:100%;
+                        height:100%;
+                        object-fit:cover;
+                        object-position:30% 45%;
+                        transform:scale(1.3);
+                     ">
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
+    with col_hero:
+        st.title("André Luiz Colombo")
+        st.subheader("Especialista em Engenharia de Dados | Databricks & Lakehouse | Liderança Técnica")
+
+        col_cv, col_link1, col_link2, _ = st.columns([1.2, 1, 1, 1.5])
+        with col_cv:
+            try:
+                with open(caminho_cv, "rb") as arquivo:
+                    st.download_button(
+                        label="📄 Baixar CV",
+                        data=arquivo,
+                        file_name="Andre_Luiz_Colombo_Curriculo.pdf",
+                        mime="application/pdf",
+                        type="primary",
+                        use_container_width=True
+                    )
+            except FileNotFoundError:
+                st.caption("⚠️ Arquivo do CV não encontrado")
+        with col_link1:
+            st.link_button("💼 LinkedIn", "https://www.linkedin.com/in/andre-luiz-colombo/", use_container_width=True)
+        with col_link2:
+            st.link_button("🐙 GitHub", f"https://github.com/{GITHUB_USERNAME}", use_container_width=True)
+
+    st.write("")
 
     # =========================
     # RESUMO PROFISSIONAL
     # =========================
 
     st.write("""
-    Profissional de Dados com atuação em Engenharia e Análise de Dados, 
-    especializado na construção de pipelines, modelagem de dados e geração de insights estratégicos.
+    Especialista em Engenharia de Dados com atuação nos setores financeiro, segurador e de meios de pagamento,
+    especializado na construção de pipelines end-to-end, da ingestão à camada analítica.
 
-    Atuo no desenvolvimento de soluções end-to-end, desde a ingestão e transformação de dados 
-    até a disponibilização em camadas analíticas para consumo em BI e suporte à tomada de decisão.
+    Tenho experiência avançada em SQL, Python (Pandas/PySpark) e arquiteturas em nuvem (AWS, Azure e Databricks),
+    com foco em ETL, modelagem de dados e governança em ambientes de alta criticidade.
 
-    Tenho experiência com grandes volumes de dados utilizando Python, SQL e Spark, 
-    além de atuação em ambientes cloud.
+    Hoje atuo na liderança técnica do time de dados da CAIXA Pré-Pagos, conduzindo a modernização
+    da arquitetura e a migração de estruturas e pipelines legados para o Databricks.
 
-    Meu diferencial está na capacidade de conectar engenharia de dados com analytics, 
-    garantindo não apenas dados confiáveis, mas também geração de valor para o negócio.
+    Meu diferencial está em conectar engenharia de dados e negócio: entregar dados confiáveis
+    e soluções escaláveis que sustentam a tomada de decisão.
     """)
 
     st.divider()
@@ -284,7 +258,36 @@ if menu == "🏠 Sobre mim":
         """, unsafe_allow_html=True)
 
     st.divider()
+
+    # =========================
+    # DIFERENCIAIS (VISUALMENTE FORTES)
+    # =========================
+    st.header("🚀 Diferenciais Estratégicos")
     
+    # Criando 3 colunas para destacar os pontos fortes
+    d1, d2, d3 = st.columns(3)
+    with d1:
+        st.success("**Setor Financeiro**")
+        st.caption("Experiência em ambientes de alta criticidade (CAIXA Pré-Pagos, Bradesco, Itaú).")
+    with d2:
+        st.success("**Visão End-to-End**")
+        st.caption("Domínio desde a ingestão (ETL) até a entrega do Insight (BI).")
+    with d3:
+        st.success("**IA & Automação**")
+        st.caption("Implementação de agentes de IA e fluxos inteligentes.")
+
+    st.markdown("""
+        - **Escalabilidade & Big Data:** Expertise no processamento de grandes volumes de dados, aplicando técnicas de particionamento e processamento paralelo para otimizar performance e custos em nuvem.
+                
+        - **Arquitetura Moderna (Data Lakehouse):** Implementação de arquiteturas que combinam a flexibilidade dos Data Lakes com a governança e performance de Data Warehouses, utilizando tecnologias como Databricks, Delta Lake e BigQuery.
+                
+        - **Data Pipeline End-to-End:** Capacidade de atuar em todo o ciclo de vida do dado, desde a ingestão (ETL/ELT) e orquestração de fluxos complexos até a modelagem dimensional e entrega de Dashboards estratégicos.
+                
+        - **Cultura de Governança e Qualidade:** Foco em garantir a integridade e a linhagem dos dados (Data Lineage), aplicando boas práticas de segurança e documentação em conformidade com as necessidades de setores regulados.
+        """)
+
+    st.divider()
+
     # =========================
     # POSICIONAMENTO
     # =========================
@@ -292,18 +295,160 @@ if menu == "🏠 Sobre mim":
     st.header("📌 Objetivo Profissional")
 
     st.write("""
-    Evoluir na área de Engenharia de Dados e Arquitetura de Dados, 
-    atuando na construção de soluções escaláveis, modernas e orientadas a dados, 
+    Consolidar minha atuação em Arquitetura de Dados e liderança técnica, conduzindo a modernização
+    de plataformas de dados para arquiteturas Lakehouse escaláveis e governadas,
     com forte impacto no negócio e suporte à tomada de decisão estratégica.
     """)
 
     st.divider()
 
+    
+    # =========================
+    # PROJETOS EM DESTAQUE
+    # =========================
+
+    st.header("💡 Projetos em Destaque")
+
+    st.caption("Iniciativas estratégicas onde atuei na estruturação de dados e entrega de valor para o negócio.")
+
+    estilo_box_projeto = "background-color: #262730; padding: 20px; border-radius: 10px; border-left: 5px solid #FF4B4B; margin-bottom: 20px;"
+
+    st.markdown(f"""
+    <div style="{estilo_box_projeto}">
+        <h4 style="margin: 0;">💰 Projeto Corretagem Zero - Itaú Unibanco</h4>
+        <p style="font-size: 0.9rem; color: #FAFAFA; margin-top: 10px;">
+            Estruturei a base de dados e desenvolvi os relatórios analíticos que sustentaram o lançamento da 
+            <b>corretagem zero</b>, iniciativa estratégica que eliminou o custo de corretagem para os clientes 
+            e tornou o Itaú mais competitivo no mercado.
+        </p>
+    </div>
+
+    <div style="{estilo_box_projeto}">
+        <h4 style="margin: 0;">🤖 Chatbot com LLM para Consumo de Dados - Bradesco Seguros</h4>
+        <p style="font-size: 0.9rem; color: #FAFAFA; margin-top: 10px;">
+            Atuei em parceria com cientistas de dados na criação de um chatbot corporativo baseado em <b>LLM</b>, 
+            conectado à base de dados da empresa para 
+            responder perguntas em linguagem natural. A solução permitia que analistas menos técnicos 
+            consultassem informações diretamente, sem depender de conhecimento em SQL. Fui responsável 
+            pela estruturação e organização da camada de dados utilizada pelo modelo.
+        </p>
+    </div>
+
+    <div style="{estilo_box_projeto}">
+        <h4 style="margin: 0;">⚙️ Infraestrutura de Power BI (Idealização e Implementação) - Bradesco Seguros</h4>
+        <p style="font-size: 0.9rem; color: #FAFAFA; margin-top: 10px;">
+            Idealizei e implementei do zero a infraestrutura de Power BI da área, 
+            desde a configuração do ambiente em nuvem até a definição dos processos de governança. 
+            Conduzi as aprovações necessárias e a articulação com times internos e externos para 
+            viabilizar a implementação completa, sendo o responsável único pela solução em todas as 
+            etapas, da concepção à manutenção contínua.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.divider()
+    
+    # =========================
+    # STACK
+    # =========================
+
+    st.header("🚀 Stack Tecnológica")
+
+
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+        st.subheader("⚙️ Data Engineering")
+        st.markdown("""
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" width="30"/><span style="margin-left: 10px;"><b>Python:</b> ETL e Automação</span></div>
+                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/pandas/pandas-original.svg" width="30"/><span style="margin-left: 10px;"><b>Pandas:</b> Manipulação de Dados</span></div>
+                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/microsoftsqlserver/microsoftsqlserver-plain.svg" width="30"/><span style="margin-left: 10px;"><b>SQL Server:</b> Bancos Relacionais</span></div>
+                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" width="30"/><span style="margin-left: 10px;"><b>PostgreSQL:</b> Queries Avançadas</span></div>
+                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mysql/mysql-original.svg" width="30"/><span style="margin-left: 10px;"><b>MySQL:</b> Gestão de Dados</span></div>
+                <div style="display: flex; align-items: center;"><img src="https://cdn.simpleicons.org/googlebigquery" width="30"/><span style="margin-left: 10px;"><b>BigQuery:</b> Data Warehousing</span></div>
+                <div style="display: flex; align-items: center;"><img src="https://cdn.simpleicons.org/databricks" width="30"/><span style="margin-left: 10px;"><b>Databricks:</b> Lakehouse e Governança</span></div>
+                <div style="display: flex; align-items: center;"><img src="https://cdn.simpleicons.org/apachespark" width="30"/><span style="margin-left: 10px;"><b>Spark:</b> Processamento Distribuído</span></div>
+                <div style="display: flex; align-items: center;"><img src="https://delta.io/_astro/delta-lake-logo.Bqi7mgVq_Z1nYcJT.webp" width="30"/><span style="margin-left: 10px;"><b>Delta Lake:</b> Tabelas Transacionais no Lakehouse</span></div>
+                <div style="display: flex; align-items: center;"><img src="https://cdn.simpleicons.org/airbyte" width="30"/><span style="margin-left: 10px;"><b>Airbyte:</b> Ingestão e Integração de Dados</span></div>
+                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/gilbarbara/logos/logos/dbt.svg" width="50"/><span style="margin-left: 10px;"><b>dbt:</b> Transformação e Modelagem de Dados</span></div>
+            </div>
+        """, unsafe_allow_html=True)
+
+    with col2:
+        st.subheader("☁️ Cloud & Infra")
+        st.markdown("""
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" width="30"/><span style="margin-left: 10px;"><b>AWS:</b> S3, EC2 e Lambda</span></div>
+                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/azure/azure-original.svg" width="30"/><span style="margin-left: 10px;"><b>Azure:</b> AZ-900 Certified</span></div>
+                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/terraform/terraform-original.svg" width="30"/><span style="margin-left: 10px;"><b>Terraform:</b> Infraestrutura como Código</span></div>
+                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/docker/docker-original.svg" width="30"/><span style="margin-left: 10px;"><b>Docker:</b> Containerização</span></div>
+                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/linux/linux-original.svg" width="30"/><span style="margin-left: 10px;"><b>Linux:</b> Adm. de Servidores</span></div>
+                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" width="30"/><span style="margin-left: 10px;"><b>Git:</b> Versionamento</span></div>
+            </div>
+        """, unsafe_allow_html=True)
+
+    with col3:
+        st.subheader("📊 Analytics")
+        st.markdown("""
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <div style="display: flex; align-items: center;"><img src="https://upload.wikimedia.org/wikipedia/commons/c/cf/New_Power_BI_Logo.svg" width="30"/><span style="margin-left: 10px;"><b>Power BI:</b> Dashboards e DAX</span></div>
+                <div style="display: flex; align-items: center;"><img src="https://cdn.simpleicons.org/looker" width="30"/><span style="margin-left: 10px;"><b>Looker:</b> Visualização Cloud</span></div>
+                <div style="display: flex; align-items: center;"><img src="https://upload.wikimedia.org/wikipedia/commons/7/73/Microsoft_Excel_2013-2019_logo.svg" width="30"/><span style="margin-left: 10px;"><b>Excel:</b> VBA e Planilhas</span></div>
+            </div>
+        """, unsafe_allow_html=True)
+
+
+
+    st.divider()
+
+    # =========================
+    # QUEM É O ANDRÉ (LADO PESSOAL)
+    # =========================
+
+    st.header("👤 Entre Códigos e Cafés: Conheça o André")
+
+    col_text, col_hobbies = st.columns([2, 1])
+
+    with col_text:
+        st.write("""
+        Se você me perguntar por que escolhi a Engenharia, a resposta não começa com números, mas com **ronco de motores**. 🏎️ 
+        
+        Sou um apaixonado por carros desde cedo, o que me levou a cursar Engenharia de Produção para entender como grandes máquinas e processos complexos ganham vida. Essa curiosidade mecânica acabou migrando para o mundo digital: hoje, em vez de motores, eu projeto **arquiteturas de dados**.
+        
+        Fora do trabalho, você provavelmente vai me encontrar:
+        - **Explorando novos setups:** Sou fascinado por eletrônicos e hardware. Se tem uma tecnologia nova saindo, eu quero entender como funciona.
+                 
+        - **No mundo dos Games:** Onde exercito minha estratégia e reflexos (e claro, admiro o trabalho de engenharia por trás dos gráficos).
+                 
+        - **Me atualizando:** O mundo tech não para, e minha sede por aprender coisas novas é o que me mantém em movimento.
+        """)
+
+    with col_hobbies:
+        # Um pequeno card visual com ícones 
+        with st.container(border=True):
+            st.markdown("### My Gear & Passions")
+            st.write("🏎️ Motorsports")
+            st.write("🎮 Gaming Culture")
+            st.write("🔌 Gadgets & Tech")
+            st.write("🚀 Continuous Learning")
+
+    st.divider()
+
+    rodape()
+
+
+# =========================
+# EXPERIÊNCIA
+# =========================
+
+def pagina_experiencia():
+
     # =========================
     # LINHA DO TEMPO (EXPERIÊNCIA PROFISSIONAL)
     # =========================
 
-    st.header("⏳ Trajetória Profissional")
+    st.title("⏳ Trajetória Profissional")
 
     def timeline_item(periodo, cargo, empresa, detalhes):
         detalhes_html = "".join([f"<li style='margin-bottom: 5px;'>{item}</li>" for item in detalhes])
@@ -403,106 +548,6 @@ if menu == "🏠 Sobre mim":
     )
 
     st.divider()
-    
-    # =========================
-    # PROJETOS EM DESTAQUE
-    # =========================
-
-    st.header("💡 Projetos em Destaque")
-
-    st.caption("Iniciativas estratégicas onde atuei na estruturação de dados e entrega de valor para o negócio.")
-
-    estilo_box_projeto = "background-color: #262730; padding: 20px; border-radius: 10px; border-left: 5px solid #FF4B4B; margin-bottom: 20px;"
-
-    st.markdown(f"""
-    <div style="{estilo_box_projeto}">
-        <h4 style="margin: 0;">💰 Projeto Corretagem Zero - Itaú Unibanco</h4>
-        <p style="font-size: 0.9rem; color: #FAFAFA; margin-top: 10px;">
-            Estruturei a base de dados e desenvolvi os relatórios analíticos que sustentaram o lançamento da 
-            <b>corretagem zero</b>, iniciativa estratégica que eliminou o custo de corretagem para os clientes 
-            e tornou o Itaú mais competitivo no mercado.
-        </p>
-    </div>
-
-    <div style="{estilo_box_projeto}">
-        <h4 style="margin: 0;">🤖 Chatbot com LLM para Consumo de Dados - Bradesco Seguros</h4>
-        <p style="font-size: 0.9rem; color: #FAFAFA; margin-top: 10px;">
-            Atuei em parceria com cientistas de dados na criação de um chatbot baseado em <b>LLM</b> 
-            (similar a um ChatGPT/Claude interno), que se conectava à base de dados da empresa para 
-            responder perguntas em linguagem natural. A solução permitia que analistas menos técnicos 
-            consultassem informações diretamente, sem depender de conhecimento em SQL. Fui responsável 
-            pela estruturação e organização da camada de dados utilizada pelo modelo.
-        </p>
-    </div>
-
-    <div style="{estilo_box_projeto}">
-        <h4 style="margin: 0;">⚙️ Infraestrutura de Power BI (Idealização e Implementação) - Bradesco Seguros</h4>
-        <p style="font-size: 0.9rem; color: #FAFAFA; margin-top: 10px;">
-            Idealizei e implementei do zero a infraestrutura de Power BI da área, 
-            desde a configuração do ambiente em nuvem até a definição dos processos de governança. Para 
-            viabilizar a solução, lidei com toda a burocracia envolvida e articulei diretamente com times 
-            internos e externos, garantindo a implementação completa. Atuei como 
-            responsável único pela solução em todas as etapas, da concepção à manutenção contínua.
-        </p>
-    </div>
-    """, unsafe_allow_html=True)
-
-    st.divider()
-    
-    # =========================
-    # STACK
-    # =========================
-
-    st.header("🚀 Stack Tecnológica")
-
-
-    col1, col2, col3 = st.columns(3)
-
-    with col1:
-        st.subheader("⚙️ Data Engineering")
-        st.markdown("""
-            <div style="display: flex; flex-direction: column; gap: 10px;">
-                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" width="30"/><span style="margin-left: 10px;"><b>Python:</b> ETL e Automação</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/pandas/pandas-original.svg" width="30"/><span style="margin-left: 10px;"><b>Pandas:</b> Manipulação de Dados</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/microsoftsqlserver/microsoftsqlserver-plain.svg" width="30"/><span style="margin-left: 10px;"><b>SQL Server:</b> Bancos Relacionais</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" width="30"/><span style="margin-left: 10px;"><b>PostgreSQL:</b> Queries Avançadas</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mysql/mysql-original.svg" width="30"/><span style="margin-left: 10px;"><b>MySQL:</b> Gestão de Dados</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://cdn.simpleicons.org/googlebigquery" width="30"/><span style="margin-left: 10px;"><b>BigQuery:</b> Data Warehousing</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://cdn.simpleicons.org/databricks" width="30"/><span style="margin-left: 10px;"><b>Databricks:</b>Lakehouse e Governança</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://cdn.simpleicons.org/apachespark" width="30"/><span style="margin-left: 10px;"><b>Spark:</b>Processamento Distribuído</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://cdn.simpleicons.org/airbyte" width="30"/><span style="margin-left: 10px;"><b>Airbyte:</b> Ingestão e Integração de Dados</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/gilbarbara/logos/logos/dbt.svg" width="50"/><span style="margin-left: 10px;"><b>dbt:</b> Transformação e Modelagem de Dados</span></div>
-            </div>
-        """, unsafe_allow_html=True)
-
-    with col2:
-        st.subheader("☁️ Cloud & Infra")
-        st.markdown("""
-            <div style="display: flex; flex-direction: column; gap: 10px;">
-                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" width="30"/><span style="margin-left: 10px;"><b>AWS:</b> S3, EC2 e Lambda</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/azure/azure-original.svg" width="30"/><span style="margin-left: 10px;"><b>Azure:</b> AZ-900 Certified</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/terraform/terraform-original.svg" width="30"/><span style="margin-left: 10px;"><b>Terraform:</b> Infraestrutura como Código</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/docker/docker-original.svg" width="30"/><span style="margin-left: 10px;"><b>Docker:</b> Containerização</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/linux/linux-original.svg" width="30"/><span style="margin-left: 10px;"><b>Linux:</b> Adm. de Servidores</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" width="30"/><span style="margin-left: 10px;"><b>Git:</b> Versionamento</span></div>
-            </div>
-        """, unsafe_allow_html=True)
-
-    with col3:
-        st.subheader("📊 Analytics")
-        st.markdown("""
-            <div style="display: flex; flex-direction: column; gap: 10px;">
-                <div style="display: flex; align-items: center;"><img src="https://upload.wikimedia.org/wikipedia/commons/c/cf/New_Power_BI_Logo.svg" width="30"/><span style="margin-left: 10px;"><b>Power BI:</b> Dashboards e DAX</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://cdn.simpleicons.org/looker" width="30"/><span style="margin-left: 10px;"><b>Looker:</b> Visualização Cloud</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://upload.wikimedia.org/wikipedia/commons/7/73/Microsoft_Excel_2013-2019_logo.svg" width="30"/><span style="margin-left: 10px;"><b>Excel:</b> VBA e Planilhas</span></div>
-            </div>
-        """, unsafe_allow_html=True)
-
-
-
-    st.divider()
-    
-
 
     # =========================
     # FORMAÇÃO
@@ -531,72 +576,15 @@ if menu == "🏠 Sobre mim":
 
     """)
 
-    st.divider()
+    rodape()
 
-    # =========================
-    # QUEM É O ANDRÉ (LADO PESSOAL)
-    # =========================
-
-    st.header("👤 Entre Códigos e Cafés: Conheça o André")
-
-    col_text, col_hobbies = st.columns([2, 1])
-
-    with col_text:
-        st.write("""
-        Se você me perguntar por que escolhi a Engenharia, a resposta não começa com números, mas com **ronco de motores**. 🏎️ 
-        
-        Sou um apaixonado por carros desde cedo, o que me levou a cursar Engenharia de Produção para entender como grandes máquinas e processos complexos ganham vida. Essa curiosidade mecânica acabou migrando para o mundo digital: hoje, em vez de motores, eu projeto **arquiteturas de dados**.
-        
-        Fora do trabalho, você provavelmente vai me encontrar:
-        - **Explorando novos setups:** Sou fascinado por eletrônicos e hardware. Se tem uma tecnologia nova saindo, eu quero entender como funciona.
-                 
-        - **No mundo dos Games:** Onde exercito minha estratégia e reflexos (e claro, admiro o trabalho de engenharia por trás dos gráficos).
-                 
-        - **Me atualizando:** O mundo tech não para, e minha sede por aprender coisas novas é o que me mantém em movimento.
-        """)
-
-    with col_hobbies:
-        # Um pequeno card visual com ícones 
-        with st.container(border=True):
-            st.markdown("### My Gear & Passions")
-            st.write("🏎️ Motorsports")
-            st.write("🎮 Gaming Culture")
-            st.write("🔌 Gadgets & Tech")
-            st.write("🚀 Continuous Learning")
-
-    st.divider()
-
-    st.markdown(
-    """
-    <div style="text-align: center; color: #888; font-size: 0.8rem; margin-top: 10px;">
-        André Luiz Colombo | Engenharia & Análise de Dados
-    </div>
-    """, 
-    unsafe_allow_html=True
-)
 
 # =========================
-# INFORMAÇÕES PROFISSIONAIS
+# CERTIFICAÇÕES
 # =========================
 
-elif menu == "ℹ️ Informações":
+def pagina_certificacoes():
 
-    st.title("📚 Informações Profissionais")
-
-    # =========================
-    # FORMAÇÃO ACADÊMICA
-    # =========================
-    st.header("🎓 Formação Acadêmica")
-    
-    with st.expander("🎓 Graduação", expanded=True):
-        st.markdown("""
-        - **Bacharelado em Engenharia de Produção** - *Universidade São Judas Tadeu*
-        - **MBA em Data Science & Advanced Analytics** - *Impacta Tecnologia*
-        - **Pós-Graduação em Engenharia de Dados** - *Data Science Academy* (Cursando)   
-        """)
-    
-
-    st.divider()
 
     # =========================
     # CERTIFICAÇÕES
@@ -605,7 +593,7 @@ elif menu == "ℹ️ Informações":
     caminho_badge_fcd = os.path.join(BASE_DIR, "imagens", "Badge - FCD 4.0 - André Luiz Colombo.png")
     caminho_badge_fada = os.path.join(BASE_DIR, "imagens", "Badge - FADA 4.0 - André Luiz Colombo.png")
 
-    st.header("🏅 Especializações e Certificações")
+    st.title("🏅 Especializações e Certificações")
     st.info("Clique nos grupos para expandir ou recolher as informações.")
 
     with st.expander("🏆 Formações Principais (Master)", expanded=False):
@@ -939,79 +927,9 @@ elif menu == "ℹ️ Informações":
             st.info("Adicione os arquivos JPEG dos certificados na pasta `certificados`.")
 
     st.divider()
-    
-    # =========================
-    # DIFERENCIAIS (VISUALMENTE FORTES)
-    # =========================
-    st.header("🚀 Diferenciais Estratégicos")
-    
-    # Criando 3 colunas para destacar os pontos fortes
-    d1, d2, d3 = st.columns(3)
-    with d1:
-        st.success("**Setor Financeiro**")
-        st.caption("Experiência em ambientes de alta criticidade (Bradesco, Itaú).")
-    with d2:
-        st.success("**Visão End-to-End**")
-        st.caption("Domínio desde a ingestão (ETL) até a entrega do Insight (BI).")
-    with d3:
-        st.success("**IA & Automação**")
-        st.caption("Implementação de agentes de IA e fluxos inteligentes.")
+    rodape()
 
-    st.markdown("""
-        - **Escalabilidade & Big Data:** Expertise no processamento de grandes volumes de dados, aplicando técnicas de particionamento e processamento paralelo para otimizar performance e custos em nuvem.
-                
-        - **Arquitetura Moderna (Data Lakehouse):** Implementação de arquiteturas que combinam a flexibilidade dos Data Lakes com a governança e performance de Data Warehouses, utilizando tecnologias como Databricks, Delta Lake e BigQuery.
-                
-        - **Data Pipeline End-to-End:** Capacidade de atuar em todo o ciclo de vida do dado, desde a ingestão (ETL/ELT) e orquestração de fluxos complexos até a modelagem dimensional e entrega de Dashboards estratégicos.
-                
-        - **Cultura de Governança e Qualidade:** Foco em garantir a integridade e a linhagem dos dados (Data Lineage), aplicando boas práticas de segurança e documentação em conformidade com as necessidades de setores regulados.
-        """)
-
-    st.divider()
-    # Centralizando o título do rodapé de habilidades
-    st.markdown("<h3 style='text-align: center;'>Stack Tecnológica</h3>", unsafe_allow_html=True)
-
-    # Bloco de ícones HTML
-    st.markdown("""
-    <p align="center">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" width="40" style="margin: 10px;"/>
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/pandas/pandas-original.svg" width="40" style="margin: 10px;"/>
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/microsoftsqlserver/microsoftsqlserver-plain.svg" width="40" style="margin: 10px;"/>
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" width="40" style="margin: 10px;"/>
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mysql/mysql-original.svg" width="40" style="margin: 10px;"/>
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/linux/linux-original.svg" width="40" style="margin: 10px;"/>
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/docker/docker-original.svg" width="40" style="margin: 10px;"/>
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" width="40" style="margin: 10px;"/>
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" width="40" style="margin: 10px;"/>
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/azure/azure-original.svg" width="40" style="margin: 10px;"/>
-        <img src="https://cdn.simpleicons.org/databricks" width="40" style="margin: 10px;"/>
-        <img src="https://delta.io/_astro/delta-lake-logo.Bqi7mgVq_Z1nYcJT.webp" width="40" style="margin: 10px;"/>
-        <img src="https://cdn.simpleicons.org/airbyte" width="40" style="margin: 10px;"/>
-        <img src="https://cdn.jsdelivr.net/gh/gilbarbara/logos/logos/dbt.svg" width="70"/>
-        <img src="https://upload.wikimedia.org/wikipedia/commons/f/f3/Apache_Spark_logo.svg" width="70" style="margin: 10px;"/>
-        <img src="https://cdn.simpleicons.org/googlebigquery" width="40" style="margin: 10px;"/>
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/terraform/terraform-original.svg" width="40" style="margin: 10px;"/>
-        <img src="https://upload.wikimedia.org/wikipedia/commons/c/cf/New_Power_BI_Logo.svg" width="40" style="margin: 10px;"/>
-        <img src="https://upload.wikimedia.org/wikipedia/commons/7/73/Microsoft_Excel_2013-2019_logo.svg" width="40" style="margin: 10px;"/>
-    """, unsafe_allow_html=True)
-
-    # Rodapé informativo
-    st.info("💡 Para detalhes sobre projetos específicos, navegue pelo menu lateral.")
-
-    st.markdown(
-    """
-    <div style="text-align: center; color: #888; font-size: 0.8rem; margin-top: 10px;">
-        André Luiz Colombo | Engenharia & Análise de Dados
-    </div>
-    """, 
-    unsafe_allow_html=True
-)
-
-# =========================
-# PROJETOS
-# =========================
-
-elif menu == "🗂️ Projetos":
+def pagina_projetos():
 
     # st.title("Projetos 🚀")
 
@@ -1081,22 +999,15 @@ elif menu == "🗂️ Projetos":
     else:
         st.warning("Não foi possível carregar os projetos. Verifique sua conexão ou limite da API.")
 
-    st.markdown(
-    """
-    <div style="text-align: center; color: #888; font-size: 0.8rem; margin-top: 10px;">
-        André Luiz Colombo | Engenharia & Análise de Dados
-    </div>
-    """, 
-    unsafe_allow_html=True
-)    
+    rodape()    
     
 # =========================
 # CONTATO
 # =========================
 
-elif menu == "☎️ Contato":
+def pagina_contato():
     st.title("Vamos conversar? 📱")
-    st.write("Estou aberto a novas conexões, projetos e oportunidades na área de dados.")
+    st.write("Fique à vontade para entrar em contato pelos canais abaixo.")
 
     # =========================
     # CARDS DE AÇÃO RÁPIDA
@@ -1154,7 +1065,7 @@ elif menu == "☎️ Contato":
     # INFORMAÇÕES DETALHADAS
     # =========================
     
-    c_info, c_status = st.columns([2, 1])
+    _, c_info, _ = st.columns([1, 4, 1])
 
     with c_info:
         st.header("📍 Detalhes de Contato")
@@ -1184,11 +1095,11 @@ elif menu == "☎️ Contato":
                 </div>
                 <div style="display: flex; align-items: center; gap: 12px;">
                     <img src="https://cdn.simpleicons.org/databricks/FF3621" width="20">
-                    <span><b>Foco Atual:</b> Data Engineering & Analytics Engineering</span>
+                    <span><b>Foco Atual:</b> Engenharia de Dados, Arquitetura Lakehouse e Liderança Técnica</span>
                 </div>
                 <div style="display: flex; align-items: center; gap: 12px;">
                     <img src="https://cdn.simpleicons.org/python/3776AB" width="20">
-                    <span><b>Stack Principal:</b> Python, SQL, Spark, ETL/ELT, Analytics & Cloud</span>
+                    <span><b>Stack Principal:</b> Python, SQL, Spark, Databricks, ETL/ELT & Cloud</span>
                 </div>
             </div>
         """, unsafe_allow_html=True)           
@@ -1211,23 +1122,87 @@ elif menu == "☎️ Contato":
                 
             st.caption("Atuando na construção de arquiteturas de dados modernas e escaláveis.")
 
-    with c_status:
-        st.header("🕒 Disponibilidade")
-        with st.container(border=True):
-            st.success("**Disponível para novos projetos**")
-            st.markdown("""
-            **Horário Comercial:** Segunda a Sexta  
-            09:00 — 18:00
-            """)
-            
-           
 
     # Rodapé final
-    st.markdown(
-    """
-    <div style="text-align: center; color: #888; font-size: 0.8rem; margin-top: 10px;">
-        André Luiz Colombo | Engenharia & Análise de Dados
-    </div>
-    """, 
-    unsafe_allow_html=True
+    rodape()
+
+# =========================
+# NAVEGAÇÃO (MENU NO TOPO)
+# =========================
+
+pagina = st.navigation(
+    [
+        st.Page(pagina_inicio, title="Início", icon="🏠", url_path="inicio", default=True),
+        st.Page(pagina_experiencia, title="Experiência", icon="💼", url_path="experiencia"),
+        st.Page(pagina_projetos, title="Projetos", icon="🗂️", url_path="projetos"),
+        st.Page(pagina_certificacoes, title="Certificações", icon="🏅", url_path="certificacoes"),
+        st.Page(pagina_contato, title="Contato", icon="☎️", url_path="contato"),
+    ],
+    position="top",
 )
+
+# =========================
+# SCROLL TO TOP AO TROCAR DE PÁGINA
+# =========================
+
+if "pagina_anterior" not in st.session_state:
+    st.session_state.pagina_anterior = pagina.title
+
+if st.session_state.pagina_anterior != pagina.title:
+    st.session_state.pagina_anterior = pagina.title
+    components.html(
+        f"""
+        <!-- pagina atual: {pagina.title} -->
+        <script>
+            function irParaTopo() {{
+                var doc = window.parent.document;
+                var win = window.parent;
+
+                win.scrollTo(0, 0);
+                doc.documentElement.scrollTop = 0;
+                doc.body.scrollTop = 0;
+
+                var seletores = [
+                    '[data-testid="stAppViewContainer"]',
+                    '[data-testid="stMain"]',
+                    '[data-testid="stAppViewBlockContainer"]',
+                    'section.main',
+                    '.main'
+                ];
+                seletores.forEach(function(sel) {{
+                    var el = doc.querySelector(sel);
+                    if (el) {{ el.scrollTop = 0; }}
+                }});
+            }}
+            // As tentativas extras cobrem o conteúdo que ainda está carregando,
+            // mas param assim que o visitante rola a página por conta própria.
+            var doc = window.parent.document;
+            var usuarioRolou = false;
+            var eventos = ["wheel", "touchstart", "keydown", "mousedown"];
+
+            function marcarRolagem() {{
+                usuarioRolou = true;
+                pararDeEscutar();
+            }}
+            function pararDeEscutar() {{
+                eventos.forEach(function(ev) {{
+                    doc.removeEventListener(ev, marcarRolagem, true);
+                }});
+            }}
+            eventos.forEach(function(ev) {{
+                doc.addEventListener(ev, marcarRolagem, {{ capture: true, passive: true }});
+            }});
+
+            irParaTopo();
+            [100, 250, 400, 600, 900, 1200].forEach(function(delay) {{
+                setTimeout(function() {{
+                    if (!usuarioRolou) {{ irParaTopo(); }}
+                }}, delay);
+            }});
+            setTimeout(pararDeEscutar, 1300);
+        </script>
+        """,
+        height=0,
+    )
+
+pagina.run()
