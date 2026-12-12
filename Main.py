@@ -462,11 +462,11 @@ if menu == "🏠 Sobre mim":
         st.subheader("⚙️ Data Engineering")
         st.markdown("""
             <div style="display: flex; flex-direction: column; gap: 10px;">
-                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" width="30"/><span style="margin-left: 10px;"><b>Python:</b> ETL e Automação</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" width="30"/><span style="margin-left: 10px;"><b>Pandas:</b> Manipulação de Dados</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg" width="30"/><span style="margin-left: 10px;"><b>SQL Server:</b> Bancos Relacionais</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" width="30"/><span style="margin-left: 10px;"><b>PostgreSQL:</b> Queries Avançadas</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" width="30"/><span style="margin-left: 10px;"><b>MySQL:</b> Gestão de Dados</span></div>
+                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" width="30"/><span style="margin-left: 10px;"><b>Python:</b> ETL e Automação</span></div>
+                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/pandas/pandas-original.svg" width="30"/><span style="margin-left: 10px;"><b>Pandas:</b> Manipulação de Dados</span></div>
+                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/microsoftsqlserver/microsoftsqlserver-plain.svg" width="30"/><span style="margin-left: 10px;"><b>SQL Server:</b> Bancos Relacionais</span></div>
+                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" width="30"/><span style="margin-left: 10px;"><b>PostgreSQL:</b> Queries Avançadas</span></div>
+                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mysql/mysql-original.svg" width="30"/><span style="margin-left: 10px;"><b>MySQL:</b> Gestão de Dados</span></div>
                 <div style="display: flex; align-items: center;"><img src="https://cdn.simpleicons.org/googlebigquery" width="30"/><span style="margin-left: 10px;"><b>BigQuery:</b> Data Warehousing</span></div>
                 <div style="display: flex; align-items: center;"><img src="https://cdn.simpleicons.org/databricks" width="30"/><span style="margin-left: 10px;"><b>Databricks:</b>Lakehouse e Governança</span></div>
                 <div style="display: flex; align-items: center;"><img src="https://cdn.simpleicons.org/apachespark" width="30"/><span style="margin-left: 10px;"><b>Spark:</b>Processamento Distribuído</span></div>
@@ -479,12 +479,12 @@ if menu == "🏠 Sobre mim":
         st.subheader("☁️ Cloud & Infra")
         st.markdown("""
             <div style="display: flex; flex-direction: column; gap: 10px;">
-                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" width="30"/><span style="margin-left: 10px;"><b>AWS:</b> S3, EC2 e Lambda</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg" width="30"/><span style="margin-left: 10px;"><b>Azure:</b> AZ-900 Certified</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/terraform/terraform-original.svg" width="30"/><span style="margin-left: 10px;"><b>Terraform:</b> Infraestrutura como Código</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" width="30"/><span style="margin-left: 10px;"><b>Docker:</b> Containerização</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="30"/><span style="margin-left: 10px;"><b>Linux:</b> Adm. de Servidores</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" width="30"/><span style="margin-left: 10px;"><b>Git:</b> Versionamento</span></div>
+                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" width="30"/><span style="margin-left: 10px;"><b>AWS:</b> S3, EC2 e Lambda</span></div>
+                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/azure/azure-original.svg" width="30"/><span style="margin-left: 10px;"><b>Azure:</b> AZ-900 Certified</span></div>
+                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/terraform/terraform-original.svg" width="30"/><span style="margin-left: 10px;"><b>Terraform:</b> Infraestrutura como Código</span></div>
+                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/docker/docker-original.svg" width="30"/><span style="margin-left: 10px;"><b>Docker:</b> Containerização</span></div>
+                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/linux/linux-original.svg" width="30"/><span style="margin-left: 10px;"><b>Linux:</b> Adm. de Servidores</span></div>
+                <div style="display: flex; align-items: center;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" width="30"/><span style="margin-left: 10px;"><b>Git:</b> Versionamento</span></div>
             </div>
         """, unsafe_allow_html=True)
 
@@ -494,7 +494,6 @@ if menu == "🏠 Sobre mim":
             <div style="display: flex; flex-direction: column; gap: 10px;">
                 <div style="display: flex; align-items: center;"><img src="https://upload.wikimedia.org/wikipedia/commons/c/cf/New_Power_BI_Logo.svg" width="30"/><span style="margin-left: 10px;"><b>Power BI:</b> Dashboards e DAX</span></div>
                 <div style="display: flex; align-items: center;"><img src="https://cdn.simpleicons.org/looker" width="30"/><span style="margin-left: 10px;"><b>Looker:</b> Visualização Cloud</span></div>
-                <div style="display: flex; align-items: center;"><img src="https://upload.wikimedia.org/wikipedia/commons/4/4b/Tableau_Logo.png" width="90"/><span style="margin-left: 10px;"><b>Tableau:</b> Business Intelligence</span></div>
                 <div style="display: flex; align-items: center;"><img src="https://upload.wikimedia.org/wikipedia/commons/7/73/Microsoft_Excel_2013-2019_logo.svg" width="30"/><span style="margin-left: 10px;"><b>Excel:</b> VBA e Planilhas</span></div>
             </div>
         """, unsafe_allow_html=True)
@@ -689,7 +688,6 @@ elif menu == "ℹ️ Informações":
         - **SQL Para Análise de Dados e Data Science**
         - **Projetos de Análise de Dados com Linguagem Python**
         - **Storytelling e Dashboards de Alto Impacto**
-        - **Tableau: Visualização de Dados**
         """)
 
     with st.expander("📈 Data Science, Estatística & ML", expanded=False):
@@ -976,26 +974,25 @@ elif menu == "ℹ️ Informações":
     # Bloco de ícones HTML
     st.markdown("""
     <p align="center">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" width="40" style="margin: 10px;"/>
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" width="40" style="margin: 10px;"/>
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg" width="40" style="margin: 10px;"/>
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" width="40" style="margin: 10px;"/>
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" width="40" style="margin: 10px;"/>
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="40" style="margin: 10px;"/>
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" width="40" style="margin: 10px;"/>
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" width="40" style="margin: 10px;"/>
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" width="40" style="margin: 10px;"/>
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg" width="40" style="margin: 10px;/>
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" width="40" style="margin: 10px;"/>
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/pandas/pandas-original.svg" width="40" style="margin: 10px;"/>
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/microsoftsqlserver/microsoftsqlserver-plain.svg" width="40" style="margin: 10px;"/>
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" width="40" style="margin: 10px;"/>
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mysql/mysql-original.svg" width="40" style="margin: 10px;"/>
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/linux/linux-original.svg" width="40" style="margin: 10px;"/>
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/docker/docker-original.svg" width="40" style="margin: 10px;"/>
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" width="40" style="margin: 10px;"/>
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" width="40" style="margin: 10px;"/>
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/azure/azure-original.svg" width="40" style="margin: 10px;"/>
         <img src="https://cdn.simpleicons.org/databricks" width="40" style="margin: 10px;"/>
         <img src="https://delta.io/_astro/delta-lake-logo.Bqi7mgVq_Z1nYcJT.webp" width="40" style="margin: 10px;"/>
         <img src="https://cdn.simpleicons.org/airbyte" width="40" style="margin: 10px;"/>
         <img src="https://cdn.jsdelivr.net/gh/gilbarbara/logos/logos/dbt.svg" width="70"/>
         <img src="https://upload.wikimedia.org/wikipedia/commons/f/f3/Apache_Spark_logo.svg" width="70" style="margin: 10px;"/>
         <img src="https://cdn.simpleicons.org/googlebigquery" width="40" style="margin: 10px;"/>
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/terraform/terraform-original.svg" width="40" style="margin: 10px;"/>
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/terraform/terraform-original.svg" width="40" style="margin: 10px;"/>
         <img src="https://upload.wikimedia.org/wikipedia/commons/c/cf/New_Power_BI_Logo.svg" width="40" style="margin: 10px;"/>
         <img src="https://upload.wikimedia.org/wikipedia/commons/7/73/Microsoft_Excel_2013-2019_logo.svg" width="40" style="margin: 10px;"/>
-        <img src="https://upload.wikimedia.org/wikipedia/commons/4/4b/Tableau_Logo.png" width="90"/><span style="margin-left: 10px;"/>
     """, unsafe_allow_html=True)
 
     # Rodapé informativo
@@ -1134,7 +1131,7 @@ elif menu == "☎️ Contato":
     with col2:
         st.markdown(f"""
             <div style="{estilo_card}">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" width="45" style="margin-bottom:15px;">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/linkedin/linkedin-original.svg" width="45" style="margin-bottom:15px;">
                 <span style="color: white; font-size: 1.25rem; font-weight: bold; display: block; width: 100%;">LinkedIn</span>
                 <span style="color: #888; font-size: 0.85rem; display: block; width: 100%; margin-top: 5px;">Rede Profissional</span>
             </div>
@@ -1174,7 +1171,7 @@ elif menu == "☎️ Contato":
                     <span><b>E-mail:</b> <a href="mailto:andre-luiz-colombo@outlook.com" style="color: #FF4B4B; text-decoration: none;">andre-luiz-colombo@outlook.com</a></span>
                 </div>
                 <div style="display: flex; align-items: center; gap: 12px;">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" width="20">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/linkedin/linkedin-original.svg" width="20">
                     <span><b>LinkedIn:</b> <a href="https://www.linkedin.com/in/andre-luiz-colombo/" style="color: #FF4B4B; text-decoration: none;">linkedin.com/in/andre-luiz-colombo</a></span>
                 </div>
                 <div style="display: flex; align-items: center; gap: 12px;">
