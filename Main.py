@@ -748,6 +748,7 @@ def pagina_certificacoes():
         - **Modelagem, Implementação e Governança de Data Warehouses**        
         - **Databricks: lakehouse, notebooks e consultas com IA generativa**
         - **Armazenamento e Gestão de Dados com Data Lake e Data Lakehouse**
+        - **PySpark e Apache Kafka Para Processamento de Dados em Batch e Streaming**
         - **Certificação AZ-900: Microsoft Azure Fundamentals**
         """)
 
