@@ -79,7 +79,7 @@ def rodape():
     st.markdown(
         """
         <div style="text-align: center; color: #888; font-size: 0.8rem; margin-top: 10px;">
-            André Luiz Colombo | Especialista em Engenharia de Dados
+            André Luiz Colombo | Gestão de Dados
         </div>
         """,
         unsafe_allow_html=True
@@ -671,7 +671,7 @@ def pagina_experiencia():
     🎓 Formação Profissional em Ciência de Dados  
     Data Science Academy  
 
-    🎓 Formação Profissional em Engenharia de Dados (Cursando)  
+    🎓 Formação Profissional em Engenharia de Dados  
     Data Science Academy  
 
     """)
@@ -692,45 +692,39 @@ def pagina_certificacoes():
    
     caminho_badge_fcd = os.path.join(BASE_DIR, "imagens", "Badge - FCD 4.0 - André Luiz Colombo.png")
     caminho_badge_fada = os.path.join(BASE_DIR, "imagens", "Badge - FADA 4.0 - André Luiz Colombo.png")
+    caminho_badge_fed = os.path.join(BASE_DIR, "imagens", "Badge - FED 4.0 - André Luiz Colombo.png")
 
     st.title("🏅 Especializações e Certificações")
 
     with st.expander("🏆 Formações Principais (Master)", expanded=False):
         st.markdown("""
-        - **Formação Profissional - Cientista de Dados 4.0** - *Data Science Academy* 
         - **Formação Profissional - Analista de Dados 4.0** - *Data Science Academy*
-        - **Formação Profissional - Engenheiro de Dados 4.0** - *Data Science Academy* (CURSANDO)
+        - **Formação Profissional - Cientista de Dados 4.0** - *Data Science Academy*
+        - **Formação Profissional - Engenheiro de Dados 4.0** - *Data Science Academy*
         """)
 
-        # col_badge1, col_badge2 = st.columns(2, gap="large")
+        # Badges na ordem: Analista -> Cientista -> Engenheiro
+        badges = [
+            (caminho_badge_fada, "Analista de Dados 4.0"),
+            (caminho_badge_fcd, "Cientista de Dados 4.0"),
+            (caminho_badge_fed, "Engenheiro de Dados 4.0"),
+        ]
 
-        vazia_esq, col_badge1, col_badge2, vazia_dir = st.columns([1, 2, 2, 1])
+        _, *cols_badges, _ = st.columns([1, 2, 2, 2, 1])
 
-
-        # Lógica para Badge FCD (PNG)
-
-        if os.path.exists(caminho_badge_fcd):
-            badge_fcd_base64 = carregar_imagem_base64(caminho_badge_fcd)
-            with col_badge1: # Usa a segunda coluna
-                st.markdown(f"""
-                    <div style="text-align: center;">
-                        <img src="data:image/png;base64,{badge_fcd_base64}" width="80%" style="border-radius: 10px; border: 1px solid #31333F;">
-                        <p style="font-size: 0.8rem; color: #888; margin-top: 5px;">Cientista de Dados 4.0</p>
-                    </div>
-                """, unsafe_allow_html=True)
-
-        # Lógica para Badge FADA (PNG)
-        if os.path.exists(caminho_badge_fada):
-            badge_fada_base64 = carregar_imagem_base64(caminho_badge_fada)
-            with col_badge2: # Usa a terceira coluna
-                st.markdown(f"""
-                    <div style="text-align: center;">
-                        <img src="data:image/png;base64,{badge_fada_base64}" width="80%" style="border-radius: 10px; border: 1px solid #31333F;">
-                        <p style="font-size: 0.8rem; color: #888; margin-top: 5px;">Analista de Dados 4.0</p>
-                    </div>
-                """, unsafe_allow_html=True)
-        else:
-            col_badge2.warning("Arquivo FADA (.png) não encontrado.")
+        for col, (caminho, legenda) in zip(cols_badges, badges):
+            with col:
+                if os.path.exists(caminho):
+                    badge_base64 = carregar_imagem_base64(caminho)
+                    st.markdown(
+                        '<div style="text-align: center;">'
+                        f'<img src="data:image/png;base64,{badge_base64}" width="80%" style="border-radius: 10px; border: 1px solid #31333F;">'
+                        f'<p style="font-size: 0.8rem; color: #888; margin-top: 5px;">{legenda}</p>'
+                        '</div>',
+                        unsafe_allow_html=True,
+                    )
+                else:
+                    st.warning(f"Badge {legenda} não encontrado.")
 
     caminho_badge_az900 = os.path.join(BASE_DIR, "imagens", "microsoft-certified-fundamentals-badge.svg")
     
